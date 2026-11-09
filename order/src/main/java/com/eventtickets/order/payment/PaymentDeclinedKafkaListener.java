@@ -1,7 +1,6 @@
 package com.eventtickets.order.payment;
 
 import com.eventtickets.messaging.EventProcessor;
-import com.eventtickets.messaging.payment.PaymentCreatedEvent;
 import com.eventtickets.messaging.payment.PaymentDeclinedEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
