@@ -1,4 +1,4 @@
-import { useAuth } from "./AuthContext";
+import { useAuth } from "./KeycloakAuth/AuthContext";
 import "./App.css";
 
 function App() {
@@ -12,11 +12,11 @@ function App() {
         <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="font-bold text-lg text-slate-900 tracking-tight">
-              Portal
+              Web App
             </span>
             {!isKeycloakAvailable && (
               <span className="text-xs px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
-                Auth Offline (Guest Mode)
+                Auth Offline
               </span>
             )}
           </div>
@@ -25,7 +25,7 @@ function App() {
             {authenticated ? (
               <div className="flex items-center gap-3">
                 <span className="text-sm font-medium text-slate-700">
-                  {keycloak?.tokenParsed?.preferred_username || "Logged In"}
+                  {keycloak?.tokenParsed?.given_name || "Logged In"}
                 </span>
                 <button
                   type="button"
@@ -52,7 +52,7 @@ function App() {
       <main className="max-w-5xl mx-auto p-6 space-y-6">
         <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
           <h1 className="text-2xl font-bold text-slate-900 mb-2">
-            Public Dashboard
+            Welcome
           </h1>
           <p className="text-slate-600 leading-relaxed">
             This page renders instantly regardless of whether the Keycloak
