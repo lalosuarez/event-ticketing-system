@@ -45,6 +45,7 @@ Overall Architecture:
 - 5173 - web app
 - 9091 - keycloak
 - 9092 - kafka
+- 9093 - debezium
 - 8081 - orders
 - 8082 - ticket
 - 8083 - payment

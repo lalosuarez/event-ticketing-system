@@ -1,21 +1,23 @@
 package com.eventtickets.payment;
 
 import com.eventtickets.messaging.Event;
-import com.eventtickets.messaging.EventProducer;
 import com.eventtickets.messaging.payment.PaymentCreatedEvent;
 import com.eventtickets.messaging.payment.PaymentDeclinedEvent;
 import com.eventtickets.payment.exception.InvalidOrderException;
 import com.eventtickets.payment.exception.PaymentBrokerException;
 import com.eventtickets.payment.exception.PaymentDeclinedException;
 import com.eventtickets.payment.exception.PaymentException;
+import com.eventtickets.payment.messaging.KafkaTopicsConfiguration;
 import com.eventtickets.payment.order.jdbc.OrderEntity;
 import com.eventtickets.payment.order.jdbc.OrderRepository;
 import com.eventtickets.payment.order.jdbc.OrderStatus;
+import com.eventtickets.payment.outbox.jdbc.OutboxEventEntity;
+import com.eventtickets.payment.outbox.jdbc.OutboxEventRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.kafka.KafkaException;
 import org.springframework.stereotype.Service;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.Map;
 import java.util.UUID;
@@ -26,17 +28,17 @@ class DefaultPaymentForUserService implements PaymentForUserService {
 
     private final OrderRepository orderRepository;
     private final Map<String, PaymentProcessor> paymentServiceStrategy;
-    private final EventProducer<Event> paymentCreatedProducer;
-    private final EventProducer<Event> paymentDeclinedProducer;
+    private final OutboxEventRepository outboxEventRepository;
+    private final ObjectMapper objectMapper;
 
     DefaultPaymentForUserService(OrderRepository orderRepository,
                                  Map<String, PaymentProcessor> paymentServiceStrategy,
-                                 @Qualifier("paymentCreatedProducer") EventProducer<Event> paymentCreatedProducer,
-                                 @Qualifier("paymentDeclinedProducer") EventProducer<Event> paymentDeclinedProducer) {
+                                 OutboxEventRepository outboxEventRepository,
+                                 ObjectMapper objectMapper) {
         this.orderRepository = orderRepository;
         this.paymentServiceStrategy = paymentServiceStrategy;
-        this.paymentCreatedProducer = paymentCreatedProducer;
-        this.paymentDeclinedProducer = paymentDeclinedProducer;
+        this.outboxEventRepository = outboxEventRepository;
+        this.objectMapper = objectMapper;
     }
 
     @Override
@@ -64,9 +66,10 @@ class DefaultPaymentForUserService implements PaymentForUserService {
             var charge = getPaymentService(paymentProcessorType).process(paymentRequest, orderEntity.amount(), userId);
 
             // Emit payment created event
-            // TODO: implement outbox pattern or something, if kafka is down the event won't be sent but stripe already has the payment
-            //  and downstream services won't process event to complete order
-            this.paymentCreatedProducer.send(toPaymentCreatedEvent(charge, orderEntity));
+            // Uses outbox pattern in case kafka is down, the event won't be sent but stripe already has the payment
+            // and downstream services won't process event to complete order
+            var saved = this.outboxEventRepository.save(toPaymentCreatedEventOutboxEventEntity(charge, orderEntity));
+            logger.info("Saved outbox event for payment created {}", saved);
         } catch (KafkaException ex) {
             logger.error("Could not send payment created event", ex);
             throw new PaymentException("Could not send payment created event");
@@ -78,7 +81,8 @@ class DefaultPaymentForUserService implements PaymentForUserService {
 
             // Emit payment declined
             try {
-                this.paymentDeclinedProducer.send(toPaymentDeclinedEvent(orderEntity));
+                var saved = this.outboxEventRepository.save(toPaymentDeclinedEventOutboxEventEntity(orderEntity));
+                logger.info("Saved outbox event for payment declined {}", saved);
             } catch (KafkaException kex) {
                 logger.error("Could not send payment declined event", kex);
                 throw new PaymentException("Could not send payment declined event");
@@ -112,5 +116,21 @@ class DefaultPaymentForUserService implements PaymentForUserService {
 
     private PaymentDeclinedEvent toPaymentDeclinedEvent(OrderEntity orderEntity) {
         return new PaymentDeclinedEvent(orderEntity.id(), orderEntity.userId());
+    }
+
+    private OutboxEventEntity toPaymentCreatedEventOutboxEventEntity(Charge charge, OrderEntity orderEntity) {
+        var event = toPaymentCreatedEvent(charge, orderEntity);
+        return toOutboxEventEntity(event, KafkaTopicsConfiguration.PAYMENT_CREATED_TOPIC);
+    }
+
+    private OutboxEventEntity toPaymentDeclinedEventOutboxEventEntity(OrderEntity orderEntity) {
+        var event = toPaymentDeclinedEvent(orderEntity);
+        return toOutboxEventEntity(event, KafkaTopicsConfiguration.PAYMENT_DECLINED_TOPIC);
+    }
+
+    private OutboxEventEntity toOutboxEventEntity(Event event, String destination) {
+        var payload = this.objectMapper.valueToTree(event);
+        return new OutboxEventEntity("payment", event.getId(), event.getClass().getSimpleName(),
+                destination, payload);
     }
 }

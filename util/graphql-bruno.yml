@@ -33,9 +33,77 @@ config:
           value: http://localhost:8083
         - name: payment_url_gateway
           value: http://localhost:8084/payment
+        - name: token
+          value: eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJpTFVublVsVFJZaHpNZE5jS0ZBdXhrME9lcGdURVpBUks3aEJxQ0U2RDZJIn0.eyJleHAiOjE3OTcyNjg4MDgsImlhdCI6MTc5NzI2NzkwOCwiYXV0aF90aW1lIjoxNzk3MjY3OTA3LCJqdGkiOiJkYTE2MDgyZS02YmZkLTRmZDEtOTU2MC00NWVjOTlkYmNlZDAiLCJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjkwOTEvcmVhbG1zL2V2ZW50LXRpY2tldGluZyIsImF1ZCI6WyJodHRwOi8vdGlja2V0IiwiaHR0cDovL29yZGVyIiwiaHR0cDovL3BheW1lbnQiLCJodHRwOi8vZ2F0ZXdheSJdLCJzdWIiOiJhZmM1ZGIyZC1mNGYyLTRlNDYtOTgxOS1kNWViNDA0ODRjMmYiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJzcGEtd2ViLWFwcCIsIm5vbmNlIjoiMDExNWQ1YTgtZDViMS00ODJiLTgxODgtMWQwM2ZjZDkwYWY0Iiwic2Vzc2lvbl9zdGF0ZSI6IjBiYTZkMjk4LWFjZGUtNDU3ZC1iNjc0LTY1Mzg0MDc0NmJlMSIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiaHR0cDovL2xvY2FsaG9zdDo1MTczIl0sInNjb3BlIjoib3BlbmlkIG9yZGVyOnJlYWQgdGlja2V0OmRlbGV0ZSBwYXltZW50OndyaXRlIHBheW1lbnQ6cmVhZCB0aWNrZXQ6cmVhZCBlbWFpbCBvcmRlcjp3cml0ZSBnYXRld2F5OnJlYWQgdGlja2V0OndyaXRlIG9yZGVyOmRlbGV0ZSBwcm9maWxlIHBheW1lbnQ6ZGVsZXRlIiwic2lkIjoiMGJhNmQyOTgtYWNkZS00NTdkLWI2NzQtNjUzODQwNzQ2YmUxIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsIm5hbWUiOiJVc2VyNiBCdXllciBhbmQgU2VsbGVyIiwicHJlZmVycmVkX3VzZXJuYW1lIjoidXNlcjYiLCJnaXZlbl9uYW1lIjoiVXNlcjYiLCJmYW1pbHlfbmFtZSI6IkJ1eWVyIGFuZCBTZWxsZXIiLCJlbWFpbCI6InVzZXI2QHRlc3QuY29tIn0.QTp4uf8iVNnr0fKOtm8gQHjQMu8rdjdQjVjfg8J2M9WUASQgkMmgocAB2YeQEFKQ7D9owU-vyzt30Q5noZXY83J-ELYRkAt2xHA6M7RPsP5TgpYLeC6AM52lhzQI_4tP8ndU4l0TagQR3442yWxC2_3vJXRCKD6TBggUuh7zQu5tedTMA7Ewz6LB5590B_avdun-eGczim5cLuq3tsUkP07zXPSn41qEO0Nvd2lEqPQf8OpiH6Vb6CaikcTVZGQzRSWeEttKjCOgpMSnD9M3tS8LzEM06UPnpllyy7U-lYEL1-uABpIpGNQTLQP8-Lc_1sYw5D7JT-N-dp4Vs6LjnQ
+        - name: refresh_token
+          value: eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICI1MGQ5Yjc4My01Nzc1LTRiZDEtOTgyZC04N2E1N2I4ZWRkMDAifQ.eyJleHAiOjE3OTcwMjgzOTgsImlhdCI6MTc5NzAyNjU5OCwianRpIjoiYWFhNjRhZWMtNzYxOC00MTA2LTk0ZWUtMTI2NTU0M2E4NjE0IiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo5MDkxL3JlYWxtcy9ldmVudC10aWNrZXRpbmciLCJhdWQiOiJodHRwOi8vbG9jYWxob3N0OjkwOTEvcmVhbG1zL2V2ZW50LXRpY2tldGluZyIsInN1YiI6IjIwMzU4NjdkLWMxMTItNDdkYi04MDY5LWU4MDQxNDQ5ZjIwNCIsInR5cCI6IlJlZnJlc2giLCJhenAiOiJvcmRlci1zZXJ2aWNlIiwic2Vzc2lvbl9zdGF0ZSI6ImU0ZTQ3OGQ1LTQ2YjYtNDE0ZS1hNDEyLTU4YmQ0ZjM0YjFiOCIsInNjb3BlIjoib3BlbmlkIHRpY2tldDpyZWFkIGVtYWlsIG9yZGVyOnJlYWQgb3JkZXI6d3JpdGUgb3JkZXI6ZGVsZXRlIHBheW1lbnQ6d3JpdGUgcHJvZmlsZSBwYXltZW50OnJlYWQiLCJzaWQiOiJlNGU0NzhkNS00NmI2LTQxNGUtYTQxMi01OGJkNGYzNGIxYjgifQ.PQqTrNMm7F_2Mg24s89wfRqYRTMnn3sYfiRo6bdgobyXJVKG39BilXJWufG89ueNLXh0SILlpxToYyEFn5w2Xg
 items:
   - info:
-      name: Login
+      name: Login confidential client
+      type: http
+      seq: 3
+    http:
+      method: POST
+      url: http://localhost:9091/realms/event-ticketing/protocol/openid-connect/token
+      headers:
+        - name: Content-Type
+          value: application/x-www-form-urlencoded
+      body:
+        type: multipart-form
+        data:
+          - name: grant_type
+            type: text
+            value: password
+          - name: username
+            type: text
+            value: user1
+          - name: password
+            type: text
+            value: secret
+          - name: scope
+            type: text
+            value: openid
+          - name: client_id
+            type: text
+            value: order-service
+          - name: client_secret
+            type: text
+            value: 7Fz9HTQo8zyyX2rkV442Geg1anASe0BU
+      auth: inherit
+    runtime:
+      scripts:
+        - type: after-response
+          code: |-
+            console.log("post response...");
+            
+            var inspect = res.getBody();
+            console.log(inspect);
+            for (var i in inspect){
+            //   console.log(i + "=" + inspect[i]);
+            }
+            console.log("post response...done");
+            
+            var token = res.getBody().access_token;
+            console.log("access_token = " + token);
+            
+            var refreshToken = res.getBody().refresh_token;
+            console.log("refresh_token = " + refreshToken);
+            
+            
+            bru.setEnvVar("token", token);
+            bru.setEnvVar("refresh_token", refreshToken);
+            
+              // var data = JSON.parse(responseBody);
+              // postman.setEnvironmentVariable("token", data.access_token);
+              // postman.setEnvironmentVariable("refresh_token", data.refresh_token);
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+  - info:
+      name: Login public client
       type: http
       seq: 1
     http:
@@ -52,13 +120,13 @@ items:
             value: password
           - name: username
             type: text
-            value: user6
+            value: user1
           - name: password
             type: text
             value: secret
           - name: scope
             type: text
-            value: openid ticket:write order:write payment:write gateway:read
+            value: openid
           - name: client_id
             type: text
             value: spa-web-app
@@ -96,36 +164,9 @@ items:
       maxRedirects: 5
       forwardAuthorizationHeader: false
   - info:
-      name: Refresh Token
-      type: http
-      seq: 3
-    http:
-      method: POST
-      url: http://localhost:9091/realms/event-ticketing/protocol/openid-connect/token
-      body:
-        type: form-urlencoded
-        data:
-          - name: client_id
-            value: spa-web-app
-          - name: refresh_token
-            value: '{{refresh_token}}'
-          - name: grant_type
-            value: refresh_token
-      auth: inherit
-    runtime:
-      scripts:
-        - type: after-response
-          code: "var data = res.getBody();\r\nbru.setEnvVar(\"token\", data.access_token);\r\nbru.setEnvVar(\"refresh_token\", data.refresh_token);"
-    settings:
-      encodeUrl: true
-      timeout: 0
-      followRedirects: true
-      maxRedirects: 5
-      forwardAuthorizationHeader: true
-  - info:
       name: Order
       type: folder
-      seq: 4
+      seq: 5
     request:
       auth: inherit
     items:
@@ -148,13 +189,11 @@ items:
           body:
             query: |-
               mutation CancelOrder {
-                cancel(cancelOrderRequest: { orderId: "01a182d0-d31b-7769-badc-4bd4cebd47c8" }) {
+                cancel(cancelOrderRequest: {
+                  orderId: "01a266df-8673-79bd-906e-a2f6c01dfc33"
+                }) {
                   id
                   status
-                  ticket {
-                    price
-                    title
-                  }
                 }
               }
             variables: ''
@@ -182,14 +221,7 @@ items:
             - name: Authorization
               value: Bearer {{token}}
           body:
-            query: |-
-              mutation CreateOrder {
-                create(createOrderRequest: { ticketId: "01a1605b-3dc7-70c4-8e5f-9b9fba749fcc" }) {
-                  id
-                  totalAmount
-                  status
-                }
-              }
+            query: "mutation CreateOrder {\n  create(createOrderRequest: {\n    \tclientMutationId: \"{{$randomUUID}}\",\n    \tticketId: \"01a2671a-4af4-75b6-8706-77aedcc8d406\"\n  }) {\n    id\n    totalAmount\n    status\n  }\n}"
             variables: ''
           auth: inherit
         settings:
@@ -297,6 +329,76 @@ items:
           followRedirects: true
           maxRedirects: 5
           forwardAuthorizationHeader: false
+  - info:
+      name: Payment
+      type: folder
+      seq: 6
+    request:
+      auth: inherit
+    items:
+      - info:
+          name: StripePayment
+          type: graphql
+          seq: 1
+        graphql:
+          url: '{{payment_url}}/graphql'
+          method: POST
+          headers:
+            - name: Accept
+              value: application/json, multipart/mixed
+            - name: X-User-Timezone
+              value: America/Chicago
+            - name: X-Gateway-Secret
+              value: '{{gateway_secret}}'
+            - name: Authorization
+              value: Bearer {{token}}
+          body:
+            query: |-
+              mutation StripePayment {
+                stripePayment(
+                  stripePaymentRequest: {
+                    orderId: "01a27589-55b6-72b8-ae9c-a6609bc22a1b"
+                    token: "tok_1234"
+                  }
+                ) {
+                  status
+                }
+              }
+            variables: ''
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+  - info:
+      name: Refresh Token
+      type: http
+      seq: 4
+    http:
+      method: POST
+      url: http://localhost:9091/realms/event-ticketing/protocol/openid-connect/token
+      body:
+        type: form-urlencoded
+        data:
+          - name: client_id
+            value: spa-web-app
+          - name: refresh_token
+            value: '{{refresh_token}}'
+          - name: grant_type
+            value: refresh_token
+      auth: inherit
+    runtime:
+      scripts:
+        - type: after-response
+          code: "var data = res.getBody();\r\nbru.setEnvVar(\"token\", data.access_token);\r\nbru.setEnvVar(\"refresh_token\", data.refresh_token);"
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: true
   - info:
       name: Ticket
       type: folder
@@ -456,57 +558,14 @@ items:
               mutation UpdateTicket {
                 update(
                   updateTicketRequest: {
-                    id: "01a15f0a-f38f-755d-99cf-4f16e80e6491"
-                    title: "Concert CIS REF 2"
-                    price: "15.99"
+                    id: "01a19d2a-774b-7b43-9c79-1fbd8e230dc2"
+                    title: "Concert 3"
+                    price: "12.00"
                   }
                 ) {
                   id
                   price
                   title
-                }
-              }
-            variables: ''
-          auth: inherit
-        settings:
-          encodeUrl: true
-          timeout: 0
-          followRedirects: true
-          maxRedirects: 5
-          forwardAuthorizationHeader: false
-  - info:
-      name: Payment
-      type: folder
-      seq: 5
-    request:
-      auth: inherit
-    items:
-      - info:
-          name: StripePayment
-          type: graphql
-          seq: 1
-        graphql:
-          url: '{{payment_url}}/graphql'
-          method: POST
-          headers:
-            - name: Accept
-              value: application/json, multipart/mixed
-            - name: X-User-Timezone
-              value: America/Chicago
-            - name: X-Gateway-Secret
-              value: '{{gateway_secret}}'
-            - name: Authorization
-              value: Bearer {{token}}
-          body:
-            query: |-
-              mutation StripePayment {
-                stripePayment(
-                  stripePaymentRequest: {
-                    orderId: "01a1605d-f296-72e0-8888-65151540676d"
-                    token: "tok_1234"
-                  }
-                ) {
-                  status
                 }
               }
             variables: ''
@@ -523,5 +582,5 @@ extensions:
     ignore:
       - node_modules
       - .git
-    exportedAt: '2026-10-28T14:23:06.441Z'
+    exportedAt: '2026-12-14T17:12:59.335Z'
     exportedUsing: Bruno
